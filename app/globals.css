@@ -1,0 +1,232 @@
+/* ============================================
+   LibBlog - Global Styles con Sistema de Temas
+   ============================================ */
+
+/* --- Reset básico --- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  min-height: 100vh;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ============================================
+   CSS Variables - Sistema de Temas
+   ============================================ */
+
+/* --- Theme: Light (default) --- */
+[data-theme="light"] {
+  /* Backgrounds - tons warmos cream */
+  --bg-primary: #faf8f3;
+  --bg-secondary: #f0ebe0;
+  --bg-tertiary: #e5ddd0;
+  
+  /* Textos */
+  --text-primary: #2c2824;
+  --text-secondary: #5c5650;
+  --text-muted: #8a847a;
+  
+  /* Acentos - cafe/libreria cozy */
+  --accent-primary: #8b5a2b;
+  --accent-secondary: #c4956a;
+  --accent-warm: #d4a574;
+  
+  /* Borders */
+  --border-color: #d9d2c8;
+  --border-light: #eee8dc;
+  
+  /* Sombras */
+  --shadow-sm: 0 1px 3px rgba(44, 40, 36, 0.08);
+  --shadow-md: 0 4px 12px rgba(44, 40, 36, 0.1);
+  --shadow-lg: 0 8px 24px rgba(44, 40, 36, 0.12);
+  
+  /* Tipografia */
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'Source Serif 4', 'Georgia', serif;
+}
+
+/* --- Theme: Dark --- */
+[data-theme="dark"] {
+  /* Backgrounds - deep warm black */
+  --bg-primary: #1a1816;
+  --bg-secondary: #252220;
+  --bg-tertiary: #302c29;
+  
+  /* Textos */
+  --text-primary: #f5f2ed;
+  --text-secondary: #b5b0a8;
+  --text-muted: #7a756c;
+  
+  /* Acentos - gold tones */
+  --accent-primary: #c4956a;
+  --accent-secondary: #d4a574;
+  --accent-warm: #e8c49a;
+  
+  /* Borders */
+  --border-color: #3a3632;
+  --border-light: #2d2a26;
+  
+  /* Sombras */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.5);
+  
+  /* Tipografia */
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'Source Serif 4', 'Georgia', serif;
+}
+
+/* --- Theme: Halloween --- */
+[data-theme="halloween"] {
+  /* Backgrounds -橙黑配alloween */
+  --bg-primary: #1a1410;
+  --bg-secondary: #251c14;
+  --bg-tertiary: #352a1e;
+  
+  /* Textos */
+  --text-primary: #f0e6d3;
+  --text-secondary: #b8a68c;
+  --text-muted: #6d5f4a;
+  
+  /* Acentos - pumpkin orange + purple */
+  --accent-primary: #ff6b35;
+  --accent-secondary: #9b4dca;
+  --accent-warm: #ffc857;
+  
+  /* Borders */
+  --border-color: #4a3d2e;
+  --border-light: #352a1e;
+  
+  /* Sombras */
+  --shadow-sm: 0 1px 3px rgba(255, 107, 53, 0.15);
+  --shadow-md: 0 4px 12px rgba(255, 107, 53, 0.2);
+  --shadow-lg: 0 8px 24px rgba(255, 107, 53, 0.25);
+  
+  /* Tipografia */
+  --font-display: 'Creepster', cursive;
+  --font-body: 'Crimson Text', Georgia, serif;
+}
+
+/* --- Theme: Nav/Navidad --- */
+[data-theme="christmas"] {
+  /* Backgrounds - rojo vino + verde pino */
+  --bg-primary: #1e2825;
+  --bg-secondary: #0f1a17;
+  --bg-tertiary: #15231c;
+  
+  /* Textos */
+  --text-primary: #f4f4f0;
+  --text-secondary: #c8d4cf;
+  --text-muted: #7a8f88;
+  
+  /* Acentos - rojo+n金色 */
+  --accent-primary: #c41e3a;
+  --accent-secondary: #228b22;
+  --accent-warm: #d4af37;
+  
+  /* Borders */
+  --border-color: #1f3a32;
+  --border-light: #152a24;
+  
+  /* Sombras */
+  --shadow-sm: 0 1px 3px rgba(196, 30, 58, 0.2);
+  --shadow-md: 0 4px 12px rgba(196, 30, 58, 0.25);
+  --shadow-lg: 0 8px 24px rgba(34, 139, 34, 0.3);
+  
+  /* Tipografia */
+  --font-display: 'Great Vibes', cursive;
+  --font-body: 'Crimson Text', Georgia, serif;
+}
+
+/* ============================================
+   Utilidades Globales
+   ============================================ */
+
+a {
+  color: var(--accent-primary);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--accent-secondary);
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ============================================
+   Layout Utilities
+   ============================================ */
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.section {
+  padding: 4rem 0;
+}
+
+.grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+/* ============================================
+   Animaciones Base
+   ============================================ */
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { 
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to { 
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease forwards;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Stagger delays */
+.stagger-1 { animation-delay: 0.1s; }
+.stagger-2 { animation-delay: 0.2s; }
+.stagger-3 { animation-delay: 0.3s; }
+.stagger-4 { animation-delay: 0.4s; }
+.stagger-5 { animation-delay: 0.5s; }
