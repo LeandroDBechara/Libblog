@@ -4,7 +4,6 @@
 export type ThemeName = 'light' | 'dark' | 'halloween' | 'christmas';
 
 // Exportar tipos de música
-export * from './music';
 
 /** Libro del catalogo */
 export interface Book {
@@ -17,6 +16,7 @@ export interface Book {
   genre?: string;
   year?: number;
   isFeatured?: boolean;
+  publisher?: string; // Editorial del libro
 }
 
 /** Datos del theme actual */

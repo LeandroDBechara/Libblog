@@ -1,5 +1,5 @@
 'use client';
-
+// en un futuro agregar un marco con estilos y temas
 import { useState, useEffect } from 'react';
 import { useTheme } from '@/lib/hooks/use-theme';
 import { useSpotifyPlayer } from '@/lib/hooks/use-spotify-player';

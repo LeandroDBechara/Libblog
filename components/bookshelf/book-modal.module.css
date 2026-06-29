@@ -1,0 +1,311 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 1rem;
+}
+
+/**
+ * Referencia: tapa granate/marrón rojizo enmarcando dos hojas blancas
+ * que se tocan en el centro; el pliegue es solo sombra, sin hueco.
+ */
+.modal {
+  --book-cover: #533125;
+  --book-cover-deep: #533125  ;
+  --book-cover-highlight: #533125;
+  --book-paper: #fafafa;
+  --book-paper-page-2: #f0f0ee;
+  --book-ink: #1e1a18;
+  --book-ink-muted: #4a4540;
+  position: relative;
+  width: 48px;
+  min-height: 280px;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow:
+    0 28px 56px rgba(0, 0, 0, 0.38),
+    0 12px 24px rgba(0, 0, 0, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  background: linear-gradient(145deg, var(--book-cover-highlight) 0%, var(--book-cover) 42%, var(--book-cover-deep) 100%);
+}
+
+[data-theme='dark'] .modal {
+  --book-cover: #4d1518;
+  --book-cover-deep: #320d0f;
+  --book-cover-highlight: #6a2228;
+}
+
+.modal.open {
+  width: min(92vw, 720px);
+  animation: bookOpen 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes bookOpen {
+  0% {
+    width: 48px;
+    transform: scale(0.94);
+  }
+  65% {
+    width: min(92vw, 720px);
+    transform: scale(1.01);
+  }
+  100% {
+    width: min(92vw, 720px);
+    transform: scale(1);
+  }
+}
+
+/* Marco de tapa alrededor del pliego */
+.bookBoards {
+  margin: 0.75rem 0.85rem;
+  box-sizing: border-box;
+  min-height: inherit;
+  border-radius: 4px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.12) 0%, transparent 35%, transparent 65%, rgba(0, 0, 0, 0.18) 100%);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.2);
+}
+
+.pagesBack {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--book-paper-page-2);
+  border-radius: 2px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+  padding: 0.2rem;
+}
+
+.pageBack1 {
+  background-color: var(--book-paper-page-2);
+  border-radius: 2px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+  padding: 0.2rem;
+}
+
+.openBook {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 0;
+  min-height: clamp(260px, 52vh, 420px);
+  border-radius: 3px;
+  opacity: 0;
+  animation: fadeInSpread 0.42s ease 0.26s forwards;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+}
+
+@keyframes fadeInSpread {
+  to {
+    opacity: 1;
+  }
+}
+
+.pageLeft,
+.pageRight {
+  position: relative;
+  flex: 1 1 50%;
+  min-width: 0;
+  background: var(--book-paper);
+  color: var(--book-ink);
+  overflow: hidden;
+}
+
+/* Ligera curva en bordes superior/inferior (clip suave) */
+.pageLeft {
+  border-radius: 4px 0 0 4px;
+  box-shadow:
+    /* Pliegue central: sombra hacia el interior desde el borde derecho */
+    inset -22px 0 28px -12px rgba(30, 28, 26, 0.14),
+    inset -4px 0 8px rgba(0, 0, 0, 0.06),
+    /* Borde exterior: fajo de hojas apiladas */
+    -1px 0 0 rgba(255, 255, 255, 0.55),
+    -2px 0 0 rgba(0, 0, 0, 0.05),
+    -4px 0 0 rgba(245, 245, 244, 0.85),
+    -5px 0 0 rgba(0, 0, 0, 0.04),
+    -7px 0 0 rgba(236, 236, 234, 0.75),
+    -8px 0 0 rgba(0, 0, 0, 0.035);
+}
+
+.pageRight {
+  border-radius: 0 4px 4px 0;
+  box-shadow:
+    inset 22px 0 28px -12px rgba(30, 28, 26, 0.14),
+    inset 4px 0 8px rgba(0, 0, 0, 0.06),
+    1px 0 0 rgba(255, 255, 255, 0.55),
+    2px 0 0 rgba(0, 0, 0, 0.05),
+    4px 0 0 rgba(245, 245, 244, 0.85),
+    5px 0 0 rgba(0, 0, 0, 0.04),
+    7px 0 0 rgba(236, 236, 234, 0.75),
+    8px 0 0 rgba(0, 0, 0, 0.035);
+}
+
+.pageTexture {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  opacity: 0.05;
+  background-image: radial-gradient(circle at 22% 28%, rgba(0, 0, 0, 0.1) 0.5px, transparent 1px);
+  background-size: 12px 14px;
+  mix-blend-mode: multiply;
+}
+
+.pageInner {
+  position: relative;
+  z-index: 1;
+  padding: 1.85rem 1.35rem 1.65rem;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.pageLabel {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--book-ink-muted);
+  margin-bottom: 1rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid color-mix(in oklab, var(--book-ink) 12%, transparent);
+}
+
+.closeButton {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  background: rgba(255, 250, 245, 0.95);
+  color: var(--book-cover-deep);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, filter 0.2s ease;
+  z-index: 20;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.closeButton:hover {
+  filter: brightness(1.05);
+  transform: scale(1.06);
+}
+
+.closeButton:focus-visible {
+  outline: 2px solid var(--accent-warm);
+  outline-offset: 2px;
+}
+
+.bookTitle {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.6vw, 1.85rem);
+  font-weight: 700;
+  color: var(--book-ink);
+  margin-bottom: 1.1rem;
+  padding-right: 2rem;
+  line-height: 1.2;
+}
+
+.detailsGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.95rem;
+}
+
+.detailItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.label {
+  font-weight: 600;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--book-ink-muted);
+}
+
+.value {
+  color: var(--book-ink);
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+
+.description {
+  border-top: 1px solid color-mix(in oklab, var(--book-ink) 10%, transparent);
+  padding-top: 1rem;
+  margin-top: 0.25rem;
+}
+
+.descriptionTitle {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--book-ink);
+  margin-bottom: 0.55rem;
+  font-weight: 600;
+}
+
+.description p {
+  color: var(--book-ink-muted);
+  line-height: 1.65;
+  font-size: 0.92rem;
+}
+
+@media (max-width: 768px) {
+  .modal.open {
+    width: min(96vw, 720px);
+  }
+
+  .bookBoards {
+    margin: 0.55rem 0.6rem;
+  }
+
+  .openBook {
+    flex-direction: column;
+    min-height: auto;
+  }
+
+  /* Pliegue horizontal: hojas seguidas, sin franja intermedia */
+  .pageLeft {
+    border-radius: 4px 4px 0 0;
+    box-shadow:
+      inset 0 -18px 24px -8px rgba(30, 28, 26, 0.12),
+      inset 0 -3px 6px rgba(0, 0, 0, 0.05),
+      -1px 0 0 rgba(255, 255, 255, 0.5),
+      -2px 0 0 rgba(0, 0, 0, 0.04),
+      -4px 0 0 rgba(240, 240, 238, 0.8),
+      -5px 0 0 rgba(0, 0, 0, 0.03);
+  }
+
+  .pageRight {
+    border-radius: 0 0 4px 4px;
+    box-shadow:
+      inset 0 18px 24px -8px rgba(30, 28, 26, 0.12),
+      inset 0 3px 6px rgba(0, 0, 0, 0.05),
+      -1px 0 0 rgba(255, 255, 255, 0.5),
+      -2px 0 0 rgba(0, 0, 0, 0.04),
+      -4px 0 0 rgba(240, 240, 238, 0.8),
+      -5px 0 0 rgba(0, 0, 0, 0.03),
+      1px 0 0 rgba(255, 255, 255, 0.45),
+      2px 0 0 rgba(0, 0, 0, 0.035),
+      4px 0 0 rgba(236, 236, 234, 0.7),
+      5px 0 0 rgba(0, 0, 0, 0.025);
+  }
+
+  .pageInner {
+    padding: 1.35rem 1.15rem;
+  }
+
+  .bookTitle {
+    padding-right: 2.5rem;
+  }
+}

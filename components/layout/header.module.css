@@ -61,5 +61,9 @@
 @media (max-width: 640px) {
   .nav {
     display: none;
+    /* Note: Mobile navigation is hidden at this breakpoint.
+       The "Mi Biblioteca" link (and all nav links) will not be
+       accessible on mobile. This is a known limitation - hamburger
+       menu is future scope per design document. */
   }
 }

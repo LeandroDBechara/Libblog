@@ -11,6 +11,7 @@ export const books: Book[] = [
     description: 'Una historia mágica sobre la superación y la naturaleza.',
     genre: 'Ficción',
     year: 2023,
+    publisher: 'Salamandra',
     isFeatured: true,
   },
   {
@@ -22,6 +23,7 @@ export const books: Book[] = [
     description: 'Realismo mágico en una cafetería de Tokio.',
     genre: 'Ficción',
     year: 2022,
+    publisher: 'Tusquets',
     isFeatured: true,
   },
   {
@@ -33,6 +35,7 @@ export const books: Book[] = [
     description: 'Crónica de una familia a través de generaciones.',
     genre: 'Realismo mágico',
     year: 1984,
+    publisher: 'Sudamericana',
     isFeatured: false,
   },
   {
@@ -44,6 +47,7 @@ export const books: Book[] = [
     description: 'Un librarian guarding secreto entre mundos.',
     genre: 'Fantasía',
     year: 2023,
+    publisher: 'Salamandra',
     isFeatured: true,
   },
   {
@@ -55,6 +59,7 @@ export const books: Book[] = [
     description: 'La lucha de un pescador contra naturaleza.',
     genre: 'Clásico',
     year: 1952,
+    publisher: 'Planeta',
     isFeatured: false,
   },
   {
@@ -66,6 +71,7 @@ export const books: Book[] = [
     description: 'Los árboles cuentan la historia de América.',
     genre: 'Ficción',
     year: 2018,
+    publisher: 'Galaxia Gutenberg',
     isFeatured: false,
   },
   {
@@ -77,6 +83,7 @@ export const books: Book[] = [
     description: 'Historia de una familia en torno al café.',
     genre: 'Romance',
     year: 2021,
+    publisher: 'Penguin Random House',
     isFeatured: false,
   },
   {
@@ -88,6 +95,7 @@ export const books: Book[] = [
     description: 'Consejos sobre creatividad y vida.',
     genre: 'Ensayo',
     year: 1929,
+    publisher: 'Alianza Editorial',
     isFeatured: false,
   },
 ];

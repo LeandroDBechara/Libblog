@@ -15,6 +15,9 @@ export function Header() {
           <Link href="/" className={styles.navLink}>Libros</Link>
           <Link href="/cafe" className={styles.navLink}>Cafetería</Link>
           <Link href="/about" className={styles.navLink}>Nosotros</Link>
+          <Link href="/mi-biblioteca" className={styles.navLink}>
+            <span>📚</span> Mi Biblioteca
+          </Link>
         </nav>
         
         <ThemeSelector />

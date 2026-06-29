@@ -1,0 +1,30 @@
+.estanteria {
+  border-width: 6px;
+  border-image-source: url('https://img.freepik.com/premium-photo/wood-board-texture_70251-614.jpg');
+  border-image-slice: 60;
+  border-image-width: 18px;
+  border-image-repeat: round;
+  border-style: solid;
+  width: min(100%, 1100px);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  justify-self: center;
+
+}
+.estante {
+  background: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTdB1vWP1W3mKQlvWE5tpToxcJyfC5p7g54SA&s');
+  border-width: 6px;
+  border-image-source: url('https://img.freepik.com/premium-photo/wood-board-texture_70251-614.jpg');
+  border-image-slice: 60;
+  border-image-width: 6px;
+  border-image-repeat: round;
+  border-style: solid;
+  width: 100%;
+  height: clamp(150px, 12vw, 158px);
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-end;
+  flex-direction: row;
+  overflow: hidden;
+}
