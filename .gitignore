@@ -2,6 +2,9 @@
 /dist
 /node_modules
 /build
+.agents/*
+
+
 
 # Logs
 logs
@@ -54,3 +57,10 @@ pids
 
 # Diagnostic reports (https://nodejs.org/api/report.html)
 report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
+
+# next.js
+/.next/
+/out/
+# typescript
+*.tsbuildinfo
+next-env.d.ts
